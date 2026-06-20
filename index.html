@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PracTalk English — Học tiếng Anh để dùng được, không chỉ để biết</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16213A;
+    --paper:#EEF3F7;
+    --paper-2:#FFFFFF;
+    --coral:#FF6B4A;
+    --teal:#2BA88F;
+    --navy:#1B2A4A;
+    --line: rgba(22,33,58,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 28px;}
+  :focus-visible{outline:3px solid var(--teal); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,243,247,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--navy);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:9px; height:9px; border-radius:50%; background:var(--coral); display:inline-block;}
+  .nav-links{display:flex; gap:34px; font-size:0.93rem; font-weight:500;}
+  .nav-links a{position:relative; padding:4px 0; color:var(--ink);}
+  .nav-links a:hover{color:var(--coral);}
+  .nav-cta{
+    background:var(--navy); color:#fff; padding:10px 20px; border-radius:8px;
+    font-weight:600; font-size:0.9rem; white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--coral);}
+  .nav-mobile{display:none;}
+  @media (max-width:760px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:88px 0 60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    color:var(--teal); font-weight:700; margin-bottom:18px; display:inline-block;
+  }
+  h1.headline{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  h1.headline em{
+    font-style:italic; color:var(--coral);
+  }
+  .sub{
+    font-size:1.08rem; color:#3b4a68; max-width:480px; margin-bottom:30px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .btn-primary{
+    background:var(--coral); color:#fff; padding:15px 28px; border-radius:9px;
+    font-weight:700; font-size:0.97rem; box-shadow:0 8px 20px -8px rgba(255,107,74,0.55);
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    color:var(--navy); font-weight:600; font-size:0.95rem;
+    border-bottom:2px solid var(--navy); padding-bottom:3px;
+  }
+
+  /* Flashcard signature element */
+  .deck{
+    position:relative; height:420px;
+  }
+  .card{
+    position:absolute;
+    width:230px; height:150px;
+    border-radius:14px;
+    perspective:1000px;
+    cursor:pointer;
+  }
+  .card-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .55s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .card.flipped .card-inner{transform:rotateY(180deg);}
+  .face{
+    position:absolute; inset:0;
+    border-radius:14px;
+    display:flex; flex-direction:column; justify-content:center; padding:20px;
+    backface-visibility:hidden;
+    box-shadow:0 18px 38px -16px rgba(22,33,58,0.32);
+  }
+  .face.front{background:#fff; border:1px solid var(--line);}
+  .face.back{background:var(--navy); color:#fff; transform:rotateY(180deg);}
+  .face .tag{font-family:'JetBrains Mono'; font-size:0.7rem; opacity:0.55; margin-bottom:8px;}
+  .face .word{font-family:'Fraunces'; font-size:1.55rem; font-weight:600;}
+  .face .tip{font-size:0.85rem; margin-top:8px; opacity:0.85; font-style:italic;}
+
+  .c1{top:0; left:8%; transform:rotate(-6deg); z-index:3;}
+  .c2{top:120px; left:38%; transform:rotate(4deg); z-index:2;}
+  .c3{top:255px; left:6%; transform:rotate(3deg); z-index:1;}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .deck{height:320px; margin-top:10px;}
+    .c1{left:2%;} .c2{left:46%; top:90px;} .c3{left:8%; top:195px;}
+  }
+  @media (max-width:480px){
+    .card{width:185px; height:130px;}
+    .face .word{font-size:1.25rem;}
+  }
+
+  /* ---------- STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+    padding:26px 0;
+  }
+  .strip .wrap{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px;
+  }
+  .stat{display:flex; flex-direction:column;}
+  .stat .num{font-family:'Fraunces'; font-size:1.9rem; color:var(--coral); font-weight:700;}
+  .stat .label{font-size:0.83rem; color:#5a6883;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:620px; margin-bottom:54px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.7rem, 3vw, 2.3rem); line-height:1.2;}
+  .section-head p{color:#3b4a68; margin-top:14px; font-size:1.02rem;}
+
+  /* WHY GRID */
+  .why-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .why-card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:16px;
+    padding:30px 26px;
+  }
+  .why-card .glyph{
+    width:46px; height:46px; border-radius:11px; background:rgba(43,168,143,0.13);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+    color:var(--teal); font-size:1.3rem; font-weight:700; font-family:'Fraunces';
+  }
+  .why-card h3{font-size:1.12rem; margin-bottom:9px;}
+  .why-card p{font-size:0.93rem; color:#4a5775;}
+  @media (max-width:860px){.why-grid{grid-template-columns:1fr;}}
+
+  /* ROADMAP */
+  .roadmap{
+    background:var(--navy); border-radius:22px; padding:54px 44px; color:#fff;
+  }
+  .roadmap .section-head h2, .roadmap .section-head p{color:#fff;}
+  .roadmap .section-head p{color:rgba(255,255,255,0.72);}
+  .levels{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    position:relative;
+  }
+  .levels::before{
+    content:''; position:absolute; top:19px; left:0; right:0; height:1px;
+    background:rgba(255,255,255,0.18);
+  }
+  .level{padding-right:18px; position:relative;}
+  .level .badge{
+    width:38px; height:38px; border-radius:50%; background:var(--coral);
+    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono';
+    font-size:0.85rem; font-weight:600; margin-bottom:20px; position:relative; z-index:2;
+  }
+  .level h3{color:#fff; font-size:1.05rem; margin-bottom:8px;}
+  .level p{font-size:0.86rem; color:rgba(255,255,255,0.68);}
+  @media (max-width:860px){
+    .levels{grid-template-columns:1fr; gap:28px;}
+    .levels::before{display:none;}
+    .roadmap{padding:40px 24px;}
+  }
+
+  /* INSTRUCTOR */
+  .instructor{
+    display:grid; grid-template-columns:280px 1fr; gap:46px; align-items:center;
+  }
+  .ava{
+    width:100%; aspect-ratio:1; border-radius:18px; background:linear-gradient(150deg, var(--teal), var(--navy));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Fraunces'; font-size:3.2rem; font-weight:700;
+  }
+  .instructor blockquote{font-family:'Fraunces'; font-size:1.4rem; line-height:1.4; color:var(--navy); margin-bottom:18px;}
+  .instructor .name{font-weight:700;}
+  .instructor .role{color:#5a6883; font-size:0.9rem;}
+  @media (max-width:760px){.instructor{grid-template-columns:1fr;} .ava{max-width:180px;}}
+
+  /* PRICING */
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .price-card{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:18px; padding:34px 28px;
+    display:flex; flex-direction:column;
+  }
+  .price-card.feat{border:2px solid var(--coral); position:relative;}
+  .price-card.feat::before{
+    content:'Phổ biến nhất'; position:absolute; top:-13px; left:28px;
+    background:var(--coral); color:#fff; font-size:0.72rem; font-weight:700; padding:4px 12px; border-radius:6px;
+    font-family:'JetBrains Mono'; letter-spacing:0.04em;
+  }
+  .price-card h3{font-size:1.1rem; margin-bottom:6px;}
+  .price-card .price{font-family:'Fraunces'; font-size:2.1rem; font-weight:700; margin:14px 0 18px; color:var(--navy);}
+  .price-card .price span{font-size:0.95rem; font-weight:500; color:#5a6883;}
+  .price-card ul{list-style:none; margin-bottom:26px; flex-grow:1;}
+  .price-card li{font-size:0.9rem; padding:8px 0; border-top:1px solid var(--line); color:#3b4a68;}
+  .price-card li:first-child{border-top:none;}
+  .price-card .btn-primary, .price-card .btn-outline{text-align:center; display:block;}
+  .btn-outline{
+    border:1.5px solid var(--navy); color:var(--navy); padding:13px 22px; border-radius:9px; font-weight:600; font-size:0.95rem;
+  }
+  .btn-outline:hover{background:var(--navy); color:#fff;}
+  @media (max-width:860px){.pricing-grid{grid-template-columns:1fr;}}
+
+  /* FAQ */
+  .faq-item{
+    border-top:1px solid var(--line); padding:22px 0;
+  }
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+    font-weight:600; font-size:1.02rem; color:var(--navy);
+  }
+  .faq-q .plus{font-family:'JetBrains Mono'; font-size:1.2rem; color:var(--coral); transition:transform .25s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height .3s ease;
+    font-size:0.93rem; color:#4a5775;
+  }
+  .faq-item.open .faq-a{max-height:200px; margin-top:12px;}
+
+  /* CTA FINAL */
+  .final-cta{
+    text-align:center; background:linear-gradient(155deg, var(--navy), #233a63);
+    border-radius:24px; padding:70px 30px; color:#fff;
+  }
+  .final-cta h2{color:#fff; font-size:clamp(1.7rem,3.4vw,2.5rem); margin-bottom:16px;}
+  .final-cta p{color:rgba(255,255,255,0.75); max-width:480px; margin:0 auto 30px;}
+
+  footer{
+    border-top:1px solid var(--line); padding:36px 0; margin-top:20px;
+  }
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:0.85rem; color:#5a6883;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>PracTalk English</div>
+    <div class="nav-links">
+      <a href="#why">Vì sao chọn</a>
+      <a href="#roadmap">Lộ trình</a>
+      <a href="#instructor">Giảng viên</a>
+      <a href="#pricing">Học phí</a>
+      <a href="#faq">Hỏi đáp</a>
+    </div>
+    <a href="#pricing" class="nav-cta">Đăng ký học</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow mono">Khóa học tiếng Anh giao tiếp</span>
+      <h1 class="headline">Học để <em>dùng được</em>, không chỉ để biết</h1>
+      <p class="sub">PracTalk dạy tiếng Anh theo tình huống thật: đi làm, đi học, đi du lịch. Mỗi buổi học là một cuộc trò chuyện, không phải một bài giảng.</p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn-primary">Xem học phí &amp; lịch khai giảng</a>
+        <a href="#roadmap" class="btn-ghost">Xem lộ trình học</a>
+      </div>
+    </div>
+    <div class="deck">
+      <div class="card c1" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="face front"><span class="tag">DANH TỪ</span><span class="word">deadline</span></div>
+          <div class="face back"><span class="tag">NGHĨA</span><span class="word">hạn nộp</span><span class="tip">"Can we push the deadline?"</span></div>
+        </div>
+      </div>
+      <div class="card c2" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="face front"><span class="tag">CỤM ĐỘNG TỪ</span><span class="word">catch up</span></div>
+          <div class="face back"><span class="tag">NGHĨA</span><span class="word">bắt kịp</span><span class="tip">"Let's catch up over coffee."</span></div>
+        </div>
+      </div>
+      <div class="card c3" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="face front"><span class="tag">TÍNH TỪ</span><span class="word">overwhelmed</span></div>
+          <div class="face back"><span class="tag">NGHĨA</span><span class="word">quá tải</span><span class="tip">"I felt a bit overwhelmed."</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><span class="num">2.400+</span><span class="label">học viên đã hoàn thành khóa học</span></div>
+    <div class="stat"><span class="num">87%</span><span class="label">tự tin giao tiếp sau 3 tháng</span></div>
+    <div class="stat"><span class="num">12</span><span class="label">năm kinh nghiệm giảng dạy</span></div>
+    <div class="stat"><span class="num">4.9/5</span><span class="label">đánh giá trung bình</span></div>
+  </div>
+</div>
+
+<section id="why" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow mono">Vì sao chọn PracTalk</span>
+    <h2>Học tiếng Anh theo cách bạn thực sự sẽ dùng nó</h2>
+    <p>Không học ngữ pháp suông. Mọi buổi học xoay quanh một tình huống cụ thể, để bạn nói được ngay, không chỉ hiểu trên giấy.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="glyph">01</div>
+      <h3>Lớp học nhỏ, nói nhiều</h3>
+      <p>Tối đa 8 học viên mỗi lớp, để ai cũng có ít nhất 15 phút nói trong mỗi buổi — không ngồi nghe suốt 90 phút.</p>
+    </div>
+    <div class="why-card">
+      <div class="glyph">02</div>
+      <h3>Phản hồi phát âm trực tiếp</h3>
+      <p>Giảng viên sửa phát âm và ngữ điệu ngay khi bạn nói, không để bạn luyện sai trong nhiều tuần rồi mới sửa.</p>
+    </div>
+    <div class="why-card">
+      <div class="glyph">03</div>
+      <h3>Tình huống thật, không sách giáo khoa</h3>
+      <p>Email công việc, phỏng vấn, đặt phòng khách sạn, thuyết trình — học đúng thứ bạn sẽ cần dùng ngoài đời.</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" class="wrap">
+  <div class="roadmap">
+    <div class="section-head">
+      <span class="eyebrow mono">Lộ trình 4 cấp độ</span>
+      <h2>Từ rụt rè đến tự nhiên, từng bước rõ ràng</h2>
+      <p>Mỗi cấp độ kéo dài 8 tuần, có bài kiểm tra đầu vào để xếp lớp đúng trình độ.</p>
+    </div>
+    <div class="levels">
+      <div class="level">
+        <div class="badge">A1</div>
+        <h3>Khởi động</h3>
+        <p>Câu cơ bản, chào hỏi, mô tả bản thân và công việc hàng ngày.</p>
+      </div>
+      <div class="level">
+        <div class="badge">A2</div>
+        <h3>Tự tin nói chuyện</h3>
+        <p>Kể chuyện, đặt câu hỏi, xử lý tình huống mua sắm, đi lại, ăn uống.</p>
+      </div>
+      <div class="level">
+        <div class="badge">B1</div>
+        <h3>Dùng trong công việc</h3>
+        <p>Email, họp nhóm, trình bày ý kiến, tranh luận nhẹ nhàng và thuyết phục.</p>
+      </div>
+      <div class="level">
+        <div class="badge">B2</div>
+        <h3>Trôi chảy tự nhiên</h3>
+        <p>Thuyết trình, phỏng vấn xin việc, thảo luận chủ đề chuyên sâu tự nhiên.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instructor" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow mono">Giảng viên phụ trách</span>
+    <h2>Người đồng hành trong suốt khóa học</h2>
+  </div>
+  <div class="instructor">
+    <div class="ava">M</div>
+    <div>
+      <blockquote>"Học viên không cần nói đúng 100% ngay từ đầu. Họ cần dám mở miệng nói, và được sửa đúng lúc."</blockquote>
+      <div class="name">Cô Minh Anh</div>
+      <div class="role">12 năm dạy tiếng Anh giao tiếp · Chứng chỉ TESOL · Từng đào tạo nội bộ cho 6 doanh nghiệp</div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow mono">Học phí</span>
+    <h2>Chọn gói học phù hợp với bạn</h2>
+    <p>Tất cả các gói đều bao gồm tài liệu học, bài tập về nhà có chấm sửa, và nhóm hỗ trợ riêng.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>1 cấp độ</h3>
+      <div class="price">1.990.000₫ <span>/ 8 tuần</span></div>
+      <ul>
+        <li>16 buổi học, 90 phút/buổi</li>
+        <li>Lớp tối đa 8 học viên</li>
+        <li>1 bài kiểm tra cuối khóa</li>
+      </ul>
+      <a href="#" class="btn-outline">Chọn gói này</a>
+    </div>
+    <div class="price-card feat">
+      <h3>Trọn lộ trình</h3>
+      <div class="price">6.900.000₫ <span>/ 4 cấp độ</span></div>
+      <ul>
+        <li>Toàn bộ 4 cấp độ A1 → B2</li>
+        <li>Tiết kiệm 13% so với mua rời</li>
+        <li>1 buổi học 1-1 sửa phát âm/cấp độ</li>
+        <li>Bảo lưu linh hoạt khi cần</li>
+      </ul>
+      <a href="#" class="btn-primary">Chọn gói này</a>
+    </div>
+    <div class="price-card">
+      <h3>Học 1-1</h3>
+      <div class="price">350.000₫ <span>/ buổi</span></div>
+      <ul>
+        <li>Lịch học linh hoạt theo bạn</li>
+        <li>Giáo trình thiết kế riêng</li>
+        <li>Tối thiểu 8 buổi</li>
+      </ul>
+      <a href="#" class="btn-outline">Chọn gói này</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="section-head">
+    <span class="eyebrow mono">Câu hỏi thường gặp</span>
+    <h2>Còn thắc mắc gì không?</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Tôi mất gốc hoàn toàn, học được không? <span class="plus">+</span></div>
+      <div class="faq-a">Hoàn toàn được. Lớp A1 thiết kế riêng cho người mất gốc, bắt đầu từ câu đơn giản nhất, không yêu cầu kiến thức nền.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Học online hay offline? <span class="plus">+</span></div>
+      <div class="faq-a">Cả hai. Bạn có thể chọn lớp tại trung tâm hoặc lớp online qua Zoom với cùng giáo trình và giảng viên.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Nếu bận không học được một buổi thì sao? <span class="plus">+</span></div>
+      <div class="faq-a">Bạn được học bù vào lớp khác cùng cấp độ trong tuần, hoặc xem lại bản ghi buổi học cùng tài liệu tóm tắt.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Có cam kết đầu ra không? <span class="plus">+</span></div>
+      <div class="faq-a">Nếu hoàn thành đầy đủ bài tập và tham gia trên 80% buổi học mà chưa đạt mục tiêu, bạn được học lại cấp độ đó miễn phí.</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="final-cta">
+    <h2>Sẵn sàng nói tiếng Anh tự nhiên hơn?</h2>
+    <p>Đăng ký buổi kiểm tra trình độ miễn phí, xếp lớp đúng level chỉ trong 20 phút.</p>
+    <a href="#" class="btn-primary">Đăng ký kiểm tra miễn phí</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PracTalk English. Mọi quyền được bảo lưu.</span>
+    <span>Hotline: 0909 123 456 · Đà Nẵng, Việt Nam</span>
+  </div>
+</footer>
+
+</body>
+</html>
